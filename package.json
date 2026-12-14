@@ -1,6 +1,6 @@
 {
   "name": "dsh-recovery",
-  "version": "0.6.1",
+  "version": "0.6.3",
   "description": "Diagnose and repair a DeepSeek Harness (dsh) installation — duplicated profile modules, unusable model configuration, broken settings — from the settings page, a slash command, or a standalone CLI that works even when dsh cannot start.",
   "type": "module",
   "license": "MIT",
@@ -47,12 +47,16 @@
       "default": "./lib/remote.js"
     },
     "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
+  "icon": "./icon.svg",
   "files": [
     "lib/**/*.js",
     "lib/**/*.d.ts",
     "bin/*.js",
+    "locale",
+    "icon.svg",
     "cordis.patch.yml"
   ],
   "bin": {

@@ -5,6 +5,55 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.3] - 2026-12-14
+
+### Fixed
+
+- **The standalone CLI finds an install that moved.** `resolveGlobalRoot` guessed
+  `<interpreter prefix>/lib/node_modules/@deepseek-ai/dsh`, which only holds when
+  node and dsh share a prefix. After a reinstall elsewhere — nvm → `~/.local`,
+  a Homebrew prefix, a version-manager switch — `dsh-recovery` refused to run at
+  all ("could not locate the global dsh install; set DSH_GLOBAL_ROOT"), which is
+  exactly the situation it exists for. Discovery now also follows a `dsh`
+  executable on `PATH`, the conventional npm prefixes (`npm_config_prefix`,
+  `~/.local`, `~/.npm-global`, `/usr/local`, `/opt/homebrew`, `/usr`) and every
+  Node version under `~/.nvm`, and a failed strategy no longer ends the search.
+
+### Added
+
+- **`broken-links` names dangling links in the shared `profiles/node_modules`
+  layer.** That layer sits one directory above the profile and carries the names
+  a profile row resolves when the profile does not ship them, so a reinstall
+  leaves all of them aimed at the tree that no longer exists — invisible to the
+  per-profile scan, which only walked the profile's own `node_modules`. Reported
+  as an advisory line rather than a mount failure: a dangling entry breaks
+  resolution for that name alone, not the boot.
+
+## [0.6.2] - 2026-11-11
+
+### Fixed
+
+- **`broken-links` no longer reports configured model names as broken mounts.**
+  The patch-row collector walked the whole `cordis.patch.yml` tree and kept
+  every `name` key it found, so a model definition's `{ id, name }` inside a
+  row's `config` — and any locale key with a `name` — was treated as a bundle
+  to resolve and reported as `bundle-unresolvable`. It now reads the file the
+  way the Loader does: the top-level rows plus the rows inside a top-level
+  `insert:` block, and nothing deeper. Anything nested is configuration.
+- **A row that resolves from the global install is a healthy mount.**
+  `detect` now checks the profile *and* the global dsh root before reporting
+  `bundle-unresolvable`. Shipped `@deepseek-ai/*` rows in a hand-written
+  profile patch resolve from the global install by design (dsh >= 0.2 ships
+  them beside the host), so reporting them as broken was a false positive.
+
+### Added
+
+- Plugin-directory display resources: `icon.svg` plus `locale/en.json` and
+  `locale/zh.json` carrying a localized `meta.title` / `meta.description`.
+  Both are exported (`./locale/*.json`) and shipped in the tarball, so the
+  Doctor row in the plugin list shows a real bilingual title, description and
+  icon instead of package-name defaults.
+
 ## [0.6.1] - 2026-09-30
 
 dsh 0.2.0 compatibility release. No code changes.
