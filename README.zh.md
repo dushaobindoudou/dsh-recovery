@@ -1,5 +1,7 @@
 # dsh-recovery
 
+[![腾讯 WorkBuddy](https://raw.githubusercontent.com/dushaobindoudou/dsh-plugin/main/assets/tencent-promo/tencent-workbuddy.png)](https://curl.qcloud.com/kmsgnXbm) [![腾讯云国际站](https://raw.githubusercontent.com/dushaobindoudou/dsh-plugin/main/assets/tencent-promo/tencent-cloud.png)](https://curl.qcloud.com/LwGF7bzd)
+
 > **0.6.0 起双名并轨**：`dsh-recovery` 与 `dsh-selfrepair` 是**同一代码库的双名发布**——`dsh-recovery` 为今后主名，`dsh-selfrepair` 面向既有安装长期同步维护，两包版本号永远一致（用 `node scripts/publish-both.mjs` 发布）。
 
 

@@ -1,5 +1,7 @@
 # dsh-recovery
 
+[![腾讯 WorkBuddy](https://raw.githubusercontent.com/dushaobindoudou/dsh-plugin/main/assets/tencent-promo/tencent-workbuddy.png)](https://curl.qcloud.com/kmsgnXbm) [![腾讯云国际站](https://raw.githubusercontent.com/dushaobindoudou/dsh-plugin/main/assets/tencent-promo/tencent-cloud.png)](https://curl.qcloud.com/LwGF7bzd)
+
 > **Dual-name release since 0.6.0:** `dsh-recovery` and `dsh-selfrepair` ship **the same code from one repository** — `dsh-recovery` is the primary name going forward, `dsh-selfrepair` remains the long-term maintained name for existing installs. Versions always match (publish with `node scripts/publish-both.mjs`).
 
 
